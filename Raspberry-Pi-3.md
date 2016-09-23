@@ -1,6 +1,6 @@
 Raspberry Pi 3 support landed in kernel 4.8.
 
-The changes to the defconfig didn't land in 4.8, so you'll need to turn on the BCM2835 drivers in menuconfig.
+The changes to the defconfig are queued for 4.9, so for 4.8 you will need to cherry-pick [17fa57ed3aebd198a2ba39cde2cd2a96ea60cab0](https://github.com/anholt/linux/commit/17fa57ed3aebd198a2ba39cde2cd2a96ea60cab0).
 
 Upstream linux plans on only supporting arm64 mode on arm64 hardware.  Given that arm64 supports 32-bit userspace, this should be fine from Raspberry Pi's perspective.
 
@@ -8,7 +8,7 @@ Upstream linux plans on only supporting arm64 mode on arm64 hardware.  Given tha
 
 ### Graphics
 
-VC4 support is present, but HDMI won't see the monitor as connected due to the needing the HDMI HPD pin on the GPIO expander.  You can hack around this by returning connected from `vc4_hdmi.c` or we could fix the driver to use EDID-based connection probing when no HPD line is configured.
+VC4 support is present, but HDMI won't see the monitor as connected due to the needing the HDMI HPD pin on the GPIO expander.  There is a [patch series](http://www.gossamer-threads.com/lists/linux/kernel/2532500) in review to add a driver for the GPIO.  Until then, you can use [EDID-based](https://patchwork.kernel.org/patch/9332219/) probing.
 
 ### SDHOST 
 
