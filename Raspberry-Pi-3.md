@@ -21,7 +21,3 @@ We need the SDHOST driver, then wifi should be fine.
 ### Bluetooth
 
 This should be supported, but is not tested upstream currently.
-
-### GPIO expander
-
-We could probably write a driver that uses the firmware's GET_GPIO_STATE/SET_GPIO_STATE on pins 128-135 to support the pins (notably HDMI HPD)
