@@ -1,10 +1,13 @@
 ## config.txt
 
-In the upstream kernel, graphics is already enabled in the device tree.
+In the upstream kernel, graphics is already enabled in the device tree.  The firmware requires one configuration option in `config.txt` to keep it from smashing the graphics state on undervoltage:
 
-In the downstream kernel tree, you need one config.txt line to enable the driver's nodes in the device tree:
+    avoid_warnings=2
+
+In the downstream kernel tree, vc4 is disabled by default and you need an overlay to enable it:
 
     dtoverlay=vc4-kms-v3d
+    avoid_warnings=2
 
 The VC4 graphics driver does not use any other config.txt entries for its configuration.  It also doesn't use any of the memory reserved by the firmware under the `gpu_mem` configuration option, so keeping `gpu_mem` low will give Linux more space, including space for actual GPU operation.
 
