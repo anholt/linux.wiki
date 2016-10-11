@@ -40,3 +40,11 @@ ref:
     	clk_disable_unprepare(hdmi->pixel_clock);
 
 Note that we consider any CPRMAN clock (the leaves of the tree) that was on at boot as critical, and won't ever disable it.
+
+At runtime, you can look at Linux's view of the clock tree with
+
+    sudo mkdir /debug
+    sudo mount -t debugfs debugfs /debug
+    cat /debug/clk/clk_summary
+
+The rates there are the programmed rates.  We don't yet do clock measurement for debug feedback yet, but on the rpi-4.4.y tree you can still use `vcgencmd measure_clock`  This won't reflect runtime changes of the clocks by the firmware.
