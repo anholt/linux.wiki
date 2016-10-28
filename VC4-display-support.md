@@ -1,6 +1,8 @@
 ## HDMI
 
-HDMI display output is supported.  Audio output is untested and not investigated yet.  Power management is not supported (all clocks and the power domain are on continuously starting from boot).
+HDMI display output is supported.  Audio output works in the downstream tree through the VCHIQ audio driver that manages HDMI audio from the firmware side.  There is a [drm-vc4-hdmi-audio](https://github.com/anholt/linux/tree/drm-vc4-hdmi-audio) branch working toward enabling open source support for HDMI audio.
+
+Power management is not supported (all clocks and the power domain are on continuously starting from boot).
 
 TV underscan compensation is not currently supported.  The current workaround is to ensure that the TV's underscan mode is disabled (which improves image quality).
 
