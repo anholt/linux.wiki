@@ -30,7 +30,7 @@ One panel, the Adafruit 7" DPI panel, is supported in the upstream tree.  It can
 
 ## VEC (Composite TV out)
 
-VEC is not supported.  The bcm2835-cprman driver supports the clock, and the VC4 driver support just needs to be written.
+Boris Brezillon has written a [series](https://lists.freedesktop.org/archives/dri-devel/2016-December/125850.html) for TV out.  It should land in 4.11.
 
 ## SPI-attached panels
 
