@@ -12,8 +12,13 @@ Raspberry Pi supports only the [official](https://www.adafruit.com/product/2718)
 
 DSI is supported in the downstream 4.4 tree in a limited fashion.  Power management is not supported, so the display and its backlight is kept on continuously and the HVS is used to implement screen blanking.
 
-DSI is not supported in the upstream kernel tree due to the hackish nature of the current DSI support.
+DSI is not supported in the upstream kernel tree due to the hackish nature of the current DSI support.  There is a [branch](https://github.com/anholt/linux/tree/drm-vc4-dsi-panel-restart-cleanup-4.9) working on support for it, which brings up a white screen currently.  We had some debugging with a scope while at the foundation that suggested the bridge wasn't generating H/Vsync signals.  Note that this branch requires the following `config.txt` lines:
 
+    ignore_lcd=2                 # Don't display anything at startup.
+    disable_touchscreen=1        # Don't mess with the I2C line
+    mask_gpu_interrupt1=0x1000   # Keep firmware from stealing DSI interrupts
+
+Once we figure out what's going wrong with bringing the display up, it 
 ## DPI
 
 DPI is fully supported, including power management.  Each panel needs individual support in the kernel, since panels typically have custom backlight control or power lines.
