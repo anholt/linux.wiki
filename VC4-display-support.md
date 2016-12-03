@@ -18,7 +18,10 @@ DSI is not supported in the upstream kernel tree due to the hackish nature of th
     disable_touchscreen=1        # Don't mess with the I2C line
     mask_gpu_interrupt1=0x1000   # Keep firmware from stealing DSI interrupts
 
-Once we figure out what's going wrong with bringing the display up, it 
+Note for debugging: Gordon Hollingworth reports that the Atmel bridge will wedge regularly if you try to read back its registers, and that's been my experience as well.
+
+Once we figure out what's going wrong with bringing the display up, it will also need a native touchscreen driver on our i2c-gpio node, since the firmware's touchscreen wants to use the hardware I2C controller.
+
 ## DPI
 
 DPI is fully supported, including power management.  Each panel needs individual support in the kernel, since panels typically have custom backlight control or power lines.
