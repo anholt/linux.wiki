@@ -1,14 +1,12 @@
-Raspberry Pi 3 support landed in kernel 4.8.
+Raspberry Pi 3 support landed in kernel 4.8, and the corresponding defconfig changes in 4.9.
 
-The changes to the defconfig are queued for 4.9, so for 4.8 you will need to cherry-pick [17fa57ed3aebd198a2ba39cde2cd2a96ea60cab0](https://github.com/anholt/linux/commit/17fa57ed3aebd198a2ba39cde2cd2a96ea60cab0).
-
-Upstream linux plans on only supporting arm64 mode on arm64 hardware.  Given that arm64 supports 32-bit userspace, this should be fine from Raspberry Pi's perspective.
+Currently Linux only supports 64-bit mode on the Pi 3, though many have had luck by [using the 32-bit devicetree file](http://www.spinics.net/lists/devicetree/msg159675.html).  
 
 ## Hardware support
 
 ### Graphics
 
-VC4 support is present, but HDMI won't see the monitor as connected due to the needing the HDMI HPD pin on the GPIO expander.  There is a [patch series](http://www.gossamer-threads.com/lists/linux/kernel/2532500) in review to add a driver for the GPIO.  Until then, you can use [EDID-based](https://patchwork.kernel.org/patch/9332219/) probing.
+VC4 support is present, but the HDMI HPD pin has been moved to the GPIO expander, which isn't yet supported.  There is a [patch series](http://www.gossamer-threads.com/lists/linux/kernel/2532500) in to add a driver for the GPIO, which needs to be updated for the DT changes.  Until then, we use EDID-based connection detection, which should work, but at the cost of i2c error messages in dmesg if HDMI isn't connected.
 
 ### SDHOST 
 
@@ -21,3 +19,7 @@ We need the SDHOST driver, then wifi should be fine.
 ### Bluetooth
 
 This should be supported, but is not tested upstream currently.
+
+### VCHI
+
+The VCHI driver in staging doesn't have 32-bit compatibility for its ioctls, so in aarch64 mode the vcdbg binary won't work correctly.
