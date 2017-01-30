@@ -66,7 +66,7 @@ Now run:
 
 ### Building the kernel ###
 
-Get your appropriate linux tree, either [upstream]() or downstream(https://github.com/raspberrypi/linux).  Set up your defconfig as follows:
+Get your appropriate linux tree, either [upstream](git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git) or [downstream](https://github.com/raspberrypi/linux).  Set up your defconfig as follows:
 
 * Downstream 32-bit: `ARCH=arm make bcm2709_defconfig`
 * Upstream 32-bit: `ARCH=arm make multi_v7_defconfig`
