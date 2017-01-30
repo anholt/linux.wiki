@@ -111,19 +111,23 @@ if grep 'CONFIG_MODULES=y' .config > /dev/null; then
 	sudo -E make modules_install
 fi
 
+sudo perl -pi -e "s|^dtoverlay=vc4-kms-v3d.*|#dtoverlay=vc4-kms-v3d|" \
+	   $INSTALL_PATH/config.txt
+
 if test $ARCH = arm64; then
 	# Upstream 64-bit kernel
 	sudo ln -f $INSTALL_PATH/vmlinuz-$VERSION $INSTALL_PATH/kernel8.img
 	sudo ln -f $INSTALL_PATH/dtbs/$VERSION/broadcom/bcm2837-rpi-3-b.dtb \
 		   $INSTALL_PATH/bcm2710-rpi-3-b.dtb
 else
-	if grep -q "CONFIG_ARCH_BCM2709=y" .config; then
+	if test -e arch/arm/boot/dts/bcm2709.dtsi; then
 		# Downstream 32-bit kernel
 		sudo ln -f $INSTALL_PATH/dtbs/$VERSION/bcm2709-rpi-2-b.dtb \
 			   $INSTALL_PATH/bcm2709-rpi-2-b.dtb
 		sudo ln -f $INSTALL_PATH/dtbs/$VERSION/bcm2710-rpi-3-b.dtb \
 			   $INSTALL_PATH/bcm2710-rpi-3-b.dtb
-
+		sudo perl -pi -e "s|^#dtoverlay=vc4-kms-v3d.*|dtoverlay=vc4-kms-v3d|" \
+			   $INSTALL_PATH/config.txt
 	else
 		# Upstream 32-bit kernel
 		sudo ln -f $INSTALL_PATH/dtbs/$VERSION/bcm2836-rpi-2-b.dtb \
@@ -135,6 +139,8 @@ else
 	# Remove the 64-bit kernel's link, so we default to 32-bit boot.
 	sudo rm -f $INSTALL_PATH/kernel8.img
 fi
+
+echo "Installed $VERSION"
 ```
 
 ### Testing ###
