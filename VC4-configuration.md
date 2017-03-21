@@ -19,6 +19,12 @@ For example:
 
     video=HDMI-1:1024x768M@60m
 
+To fake the EDID from HDMI to something else, so that X11 or other applications will also choose the same mode, you can force use of one of the kernel's built-in EDIDs:
+
+    drm_kms_helper.edid_firmware=edid/1920x1080.bin
+
+There are also a `1680x1050.bin`, `1280x1024.bin`, and `1024x768.bin`.
+
 ## Screen rotation
 
 There is no support for configuring console rotation at boot with the video= parameter.  This should be added.
