@@ -24,4 +24,5 @@ This is a list of devices with hardware we could support with the VC4 driver and
 | Samsung Galaxy Core Plus G3500     | BCM28155          | N | ?   |  |
 | Samsung Galaxy Core Plus           | BCM28155?         | N | ?   |  |
 | Vodaphone V860 Smart 2             | BCM21553          | N | ?   |  |
-| Avaya 9670G                        | BCM11130 (Capri)  | N | 2.3 | No upstreamed DT, but see Roku 3 code dump for base 11130.  No upstreamed USB PHY, haven't figured out ethernet | 
+| BCM911130_EP                       | BCM11130 (Capri)  | N | 2.3 | Looks approachable, need to bring up network | 
+| BCM911360_EP                       | BCM11360 (Cygnus) | Y | 2.6 | V3D, CLCD Patches sent for upstreaming, panel driver needs to be finalized | 
