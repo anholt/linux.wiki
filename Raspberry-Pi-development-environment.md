@@ -68,9 +68,11 @@ Now run:
 
 Get your appropriate linux tree, either [upstream](git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git) or [downstream](https://github.com/raspberrypi/linux).  Set up your defconfig as follows:
 
-* Downstream 32-bit: `ARCH=arm make bcm2709_defconfig`
-* Upstream 32-bit: `ARCH=arm make multi_v7_defconfig`
-* Upstream 64-bit: `ARCH=arm64 make defconfig`
+* Downstream BCM2835 32-bit: `ARCH=arm make bcmrpi_defconfig`
+* Downstream BCM2836/BCM2837 32-bit: `ARCH=arm make bcm2709_defconfig`
+* Upstream BCM2835 32-bit: `ARCH=arm make bcm2835_defconfig`
+* Upstream BCM2836/BCM2837 32-bit: `ARCH=arm make multi_v7_defconfig`
+* Upstream BCM2837 64-bit: `ARCH=arm64 make defconfig`
 
 Once you have the .config in place, you can build and install the kernel so that the bootloader will find it using the following script:
 
