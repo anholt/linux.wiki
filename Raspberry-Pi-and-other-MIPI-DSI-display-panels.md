@@ -3,6 +3,14 @@ The VC4 driver should have complete support for DSI display panels on the DSI1 d
 - Wiring up the panel to the Raspberry Pi
 - Building a DSI panel driver
 
+## Distribution setup
+
+Add the following line to `/boot/config.txt`
+
+    ignore_lcd=1
+
+Otherwise, the firmware may steal the interrupts and you'll get DSI transfer timeouts.
+
 ## Wiring
 
 DSI display connectors are not standardized.  You'll need to look at the schematics for the board and wire it all up yourself.
