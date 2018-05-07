@@ -1,19 +1,54 @@
-VC4's HVS is a very flexible display engine, supporting effectively arbitrary numbers of planes on the screen, limited only by display bandwidth and scratch memory space.
+VC4's HVS is a very flexible display engine, supporting effectively arbitrary numbers of planes on the screen, limited only by display bandwidth, HVS clock rate, and scratch memory space.
 
 ## Formats
 
-RGB, ARGB, YUV/YVU422, YUV/YVU420, NV12, and NV16 are all supported.  planes are composited in order, so higher-numbered planes are on top.  No clipping is performed, so setting the src_w/src_h on them when they are partially occluded by opaque planes will reduce memory bandwidth.
+The following formats are supported (including RGB vs BGR reordering):
+- RGB and RGBA 8888
+- RGB and RGBA 5551
+- RGB 565
+- YUV/YVU 3-plane BT601 422/420 (DRM_FORMAT_YUV*)
+- YUV/YVU 2-plane BT601 422/420 (DRM_FORMAT_NV*)
 
-The video decode engine's custom format is supported in hardware, but not supported by the driver currently.
+Planes may be linear (aka raster) or T-format.
+
+## Compositing
+
+Planes are composited in order, so higher-numbered planes are on top.  Planes with alpha are treated as premultiplied.  A separate fixed alpha value may be attached to a plane to blend without adjusting per-pixel alpha.  No clipping is performed, so setting the src_w/src_h on them when they are partially occluded by opaque planes will reduce memory bandwidth.
+
+Plane stride must be <65535 bytes.
 
 ## Scaling
 
-H/V scaling is supported.  Scaling down uses a trapezoidal filter, while scaling up uses the Mitchell/Netravali B=1/3, C=1/3 filter.  There may be room for improvement in filter choice at various sizes.
+H/V scaling is supported.  Scaling down uses a trapezoidal filter, while scaling up uses the Mitchell/Netravali B=1/3, C=1/3 filter.  There may be room for improvement in filter choice at various sizes.  Panning within linear planes is also supported.
 
-## Rotation
+## CTM support
 
-Rotation is supported in hardware through X/Y flips of individual planes.  It is not supported in the vc4 driver yet.
+One of the display outputs may have the HVS's OLED coefficients applied to it.  This is exposed using the DRM CTM interface, which applies a colorspace conversion matrix after gamma ramps.
 
 ## Plane count
 
 Currently 8 planes are supported, though the number is arbitrary.  As we increase plane count, we may run into bandwidth limits in the hardware, which are not currently accounted for in atomic_check().
+
+# Unimplemented features
+- Rotation using X/Y flips of individual planes
+- 323, 4444, paletted, and YUV444 input formats
+- rgb_trans (colormasking) mode
+- separate alpha_mask plane
+- configurable rgba 8-bit expansion function
+- HVS (whole unit, scaler, or gamma) power management
+- FIFO priority management
+- FIFO watermark management
+- dynamic FIFO mux management
+- plane X/Y start offsets for T format
+- non-premultiplied alpha blending
+- HVS DMA FIFO output
+- Chroma vertical replication mode
+- Custom plane CSC (not just BT601)
+- HVS bandwidth and clock rate limit estimates
+- underflow warnings to dmesg
+- chroma subsampling position control
+- dithering
+- display test modes
+- background colors other than black
+- writeback to memory using the transposer engine
+- SAND (video decoder) tiling format (patches out for review)
