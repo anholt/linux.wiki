@@ -6,6 +6,8 @@ The HDMI block is never fully powered down, due to CEC requirements.  The HDMI P
 
 TV underscan compensation is not currently supported.  The current workaround is to ensure that the TV's underscan mode is disabled (which also improves image quality).
 
+Tuning PLLH frequency to avoid skew against audio clocks is not currently supported.
+
 ## DSI
 
 Raspberry Pi supports only the [official](https://www.adafruit.com/product/2718) DSI panel.  While DSI is a standard, connectors are not standard, and this panel is the only one with appropriate cabling.
