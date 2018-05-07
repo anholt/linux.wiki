@@ -12,17 +12,16 @@ Tuning PLLH frequency to avoid skew against audio clocks is not currently suppor
 
 Raspberry Pi supports only the [official](https://www.adafruit.com/product/2718) DSI panel.  While DSI is a standard, connectors are not standard, and this panel is the only one with appropriate cabling.
 
-DSI is supported in the downstream 4.4 tree in a limited fashion.  Power management is not supported, so the display and its backlight is kept on continuously and the HVS is used to implement screen blanking.
+DSI is supported in the downstream 4.9 tree.  In the downstream 4.14 tree it is currently broken, but work is in progress to fix things.
 
-DSI is not supported in the upstream kernel tree due to the hackish nature of the current DSI support.  There is a [branch](https://github.com/anholt/linux/tree/drm-vc4-dsi-panel-restart-cleanup-4.9) working on support for it, which brings up a white screen currently.  We had some debugging with a scope while at the foundation that suggested the bridge wasn't generating H/Vsync signals.  Note that this branch requires the following `config.txt` lines:
+In the upstream tree, DSI is in place but no overlays are included.  An working DT can be found on [a branch](https://github.com/anholt/linux/tree/drm-vc4-misc), though it will cause the vc4 driver to fail to load if the DSI panel isn't attached.  Note that this requires:
 
     ignore_lcd=2                 # Don't display anything at startup.
     disable_touchscreen=1        # Don't mess with the I2C line
-    mask_gpu_interrupt1=0x1000   # Keep firmware from stealing DSI interrupts
 
-Note for debugging: Gordon Hollingworth reports that the Atmel bridge will wedge regularly if you try to read back its registers, and that's been my experience as well.
+Eventually, we should include a native touchscreen driver on our i2c-gpio node.  There's a linux driver for the touchscreen controller, we just need a few changes.
 
-Once we figure out what's going wrong with bringing the display up, it will also need a native touchscreen driver on our i2c-gpio node, since the firmware's touchscreen wants to use the hardware I2C controller.
+If you're interested in attaching a custom DSI panel, see 
 
 ## DPI
 
@@ -32,10 +31,12 @@ One panel, the Adafruit 7" DPI panel, is supported in the upstream tree.  It can
 
 ## VEC (Composite TV out)
 
-Boris Brezillon has written a [series](https://lists.freedesktop.org/archives/dri-devel/2016-December/125850.html) for TV out.  It should land in 4.11.
+TV out is fully supported.
 
 ## SPI-attached panels
 
 SPI panels won't be directly controlled by the VC4 driver, since they're driven by the SPI bus that's quite separate from the display pipeline.
 
-See [Noralf Tronnes's work](https://lwn.net/Articles/680276/) for support for these panels.  However, we may want to build support for doing HVS scanout to a buffer so that SPI can DMA out of that to the panel.  Depending on the SPI protocol, we may even be able to use the direct HVS DMA support.
+Noralf Tronnes's tinydrm code supports many SPI display panels.  To get vc4 to do hardware accelerated rendering to them, someone needs to build a renderonly Mesa driver to use vc4 and share those vc4 buffers to tinydrm.  See the pl111 driver in Mesa for an example of what it would look like.
+
+Eventually, depending on the SPI protocol, we may even be able to use the direct HVS DMA support to avoid the CPU copy out of the vc4 buffer and into the SPI buffers.
