@@ -1,10 +1,10 @@
 ## HDMI
 
-HDMI display output is supported.  Audio output works in the downstream tree through the VCHIQ audio driver that manages HDMI audio from the firmware side.  There is a [drm-vc4-hdmi-audio](https://github.com/anholt/linux/tree/drm-vc4-hdmi-audio) branch working toward enabling open source support for HDMI audio.
+HDMI display output is supported.  HDMI audio support requires kernel 4.12, and a current alsalib installation.  CEC is supported through the standard kernel CEC interface.  Standard infoframes (AVI, SPD) are exposed.
 
-Power management is not supported (all clocks and the power domain are on continuously starting from boot).
+The HDMI block is never fully powered down, due to CEC requirements.  The HDMI PHY and pixel clock are automatically power managed.
 
-TV underscan compensation is not currently supported.  The current workaround is to ensure that the TV's underscan mode is disabled (which improves image quality).
+TV underscan compensation is not currently supported.  The current workaround is to ensure that the TV's underscan mode is disabled (which also improves image quality).
 
 ## DSI
 
