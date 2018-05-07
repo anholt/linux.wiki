@@ -16,12 +16,12 @@ DSI is supported in the downstream 4.9 tree.  In the downstream 4.14 tree it is 
 
 In the upstream tree, DSI is in place but no overlays are included.  An working DT can be found on [a branch](https://github.com/anholt/linux/tree/drm-vc4-misc), though it will cause the vc4 driver to fail to load if the DSI panel isn't attached.  Note that this requires:
 
-    ignore_lcd=2                 # Don't display anything at startup.
+    ignore_lcd=1                 # Don't display anything at startup.
     disable_touchscreen=1        # Don't mess with the I2C line
 
 Eventually, we should include a native touchscreen driver on our i2c-gpio node.  There's a linux driver for the touchscreen controller, we just need a few changes.
 
-If you're interested in attaching a custom DSI panel, see 
+If you're interested in attaching a custom DSI panel, see [this page](https://github.com/anholt/linux/wiki/Raspberry-Pi-and-other-MIPI-DSI-display-panels)
 
 ## DPI
 
