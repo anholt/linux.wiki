@@ -48,8 +48,8 @@ The TXP block is exposed as a writeback connector.  This allows userspace to use
 - HVS DMA FIFO output
 - Chroma vertical replication mode
 - Custom plane CSC (not just BT601)
-- HVS bandwidth and clock rate limit estimates
-- underflow warnings to dmesg
+- HVS bandwidth and clock rate limit estimates (WIP by Boris)
+- underflow warnings to dmesg (WIP by Boris)
 - chroma subsampling position control
 - dithering
 - display test modes
