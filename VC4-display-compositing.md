@@ -45,7 +45,7 @@ The TXP block is exposed as a writeback connector.  This allows userspace to use
 - dynamic FIFO mux management
 - plane X/Y start offsets for T format
 - non-premultiplied alpha blending
-- HVS DMA FIFO output
+- HVS DMA FIFO output (Not useful for SPI, do we have any other usecase?)
 - Chroma vertical replication mode
 - Custom plane CSC (not just BT601)
 - HVS bandwidth and clock rate limit estimates (WIP by Boris)
