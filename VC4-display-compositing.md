@@ -43,7 +43,6 @@ The TXP block is exposed as a writeback connector.  This allows userspace to use
 - FIFO priority management
 - FIFO watermark management
 - dynamic FIFO mux management
-- plane X/Y start offsets for T format
 - non-premultiplied alpha blending
 - HVS DMA FIFO output (Not useful for SPI, do we have any other usecase?)
 - Chroma vertical replication mode
