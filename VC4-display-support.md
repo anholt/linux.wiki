@@ -35,8 +35,12 @@ TV out is fully supported.
 
 ## SPI-attached panels
 
-SPI panels won't be directly controlled by the VC4 driver, since they're driven by the SPI bus that's quite separate from the display pipeline.
+SPI panels are generally supported by the [tinydrm](https://github.com/notro/tinydrm) driver.  To use vc4 to perform accelerated rendering to tinydrm, you need the [kmsro](https://gitlab.freedesktop.org/anholt/mesa/commits/kmsro) driver in Mesa, with your particular tinydrm driver added to its list.
 
-Noralf Tronnes's tinydrm code supports many SPI display panels.  To get vc4 to do hardware accelerated rendering to them, someone needs to build a renderonly Mesa driver to use vc4 and share those vc4 buffers to tinydrm.  See the pl111 driver in Mesa for an example of what it would look like.
+The SPI panels are slow because
 
-Eventually, depending on the SPI protocol, we may even be able to use the direct HVS DMA support to avoid the CPU copy out of the vc4 buffer and into the SPI buffers.
+- SPI itself often can't move the pixels fast enough
+- We have to do format conversions from RGB565 or XRGB8888 to the SPI bus format (RGB565 byte-swapped).
+- The format conversions read from uncached memory using the CPU.
+
+We could potentially use vc4 rendering to offload the format conversions.  We've done similar things in Mesa for SAND format, but this would be a complicated piece of work.  If we did that, we could maybe use the DMA engine to avoid the uncached reads on the CPU.
