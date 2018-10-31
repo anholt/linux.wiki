@@ -9,7 +9,7 @@ The following formats are supported (including RGB vs BGR reordering):
 - YUV/YVU 3-plane BT601 422/420 (DRM_FORMAT_YUV*)
 - YUV/YVU 2-plane BT601 422/420 (DRM_FORMAT_NV*)
 
-Planes may be linear (aka raster) or T-format.
+Planes may be linear (aka raster), T-format (V3D tiling) or SAND (media encode/decode tiling).
 
 ## Compositing
 
@@ -28,6 +28,10 @@ One of the display outputs may have the HVS's OLED coefficients applied to it.  
 ## Plane count
 
 Currently 8 planes are supported, though the number is arbitrary.  As we increase plane count, we may run into bandwidth limits in the hardware, which are not currently accounted for in atomic_check().
+
+## Writeback
+
+The TXP block is exposed as a writeback connector.  This allows userspace to use the HVS compositor to render a scene to memory when it's too complex to scan out and hits memory bandwidth or cycle limits.  There is no automatic support for scanning out from writeback when the limits are hit.
 
 # Unimplemented features
 - Rotation using X/Y flips of individual planes
@@ -50,5 +54,3 @@ Currently 8 planes are supported, though the number is arbitrary.  As we increas
 - dithering
 - display test modes
 - background colors other than black
-- writeback to memory using the transposer engine
-- SAND (video decoder) tiling format (patches out for review)
