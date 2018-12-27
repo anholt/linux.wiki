@@ -13,7 +13,7 @@ Planes may be linear (aka raster), T-format (V3D tiling) or SAND (media encode/d
 
 ## Compositing
 
-Planes are composited in order, so higher-numbered planes are on top.  Planes with alpha are treated as premultiplied.  A separate fixed alpha value may be attached to a plane to blend without adjusting per-pixel alpha.  No clipping is performed, so setting the src_w/src_h on them when they are partially occluded by opaque planes will reduce memory bandwidth.
+Planes are composited in order, so higher-numbered planes are on top.  Planes with alpha are treated as premultiplied.  A separate fixed alpha value may be attached to a plane to blend without adjusting per-pixel alpha.  No clipping is performed, so setting the src_w/src_h on them when they are partially occluded by opaque planes will reduce memory bandwidth.  Planes may be flipped in the X or Y direction, but rotation is not supported.
 
 Plane stride must be <65535 bytes.
 
@@ -34,7 +34,6 @@ Currently 8 planes are supported, though the number is arbitrary.  As we increas
 The TXP block is exposed as a writeback connector.  This allows userspace to use the HVS compositor to render a scene to memory when it's too complex to scan out and hits memory bandwidth or cycle limits.  There is no automatic support for scanning out from writeback when the limits are hit.
 
 # Unimplemented features
-- Rotation using X/Y flips of individual planes
 - 323, 4444, paletted, and YUV444 input formats
 - rgb_trans (colormasking) mode
 - separate alpha_mask plane
