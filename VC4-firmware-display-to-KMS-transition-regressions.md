@@ -20,18 +20,32 @@ I think Alexander Graf's solution of downstream DTs (so you get
 overlays) and upstream kernel is probably the way to go for
 otherwise-upstream distros.
 
-## Boot-time underscan option
+## fb should maybe allocate at the same depth the fw did.
 
-People really like their HDMI underscan, and while we have a KMS
-property for it now, it's not easy to set up.  Perhaps we want a cmdline
-option to set underscan on a connector at boot time, so that it will be
-inherited by future automatic modesets by X11.  Then the FW could pick
-up config.txt's underscan and stuff it on the kernel command line so
-that doesn't get regressed.
+According to the [docs](https://www.raspberrypi.org/documentation/configuration/config-txt/video.md), bcm2708_fb allocates at 16bpp by default.  vc4 is allocating at 32bpp, wasting an extra 4MB (which stays allocated when X11 is running!).  We should match behavior in vc4 if we can.
+
+## config.txt equivalents
+
+There are config.txt options that are really important to people, and we should make sure that they have equivalents in vc4.  Optionally, once we do, the fw should pick up these options and pass them to vc4.  Some that are on my mind:
+
+- underscan
+- hdmi_force_hotplug
+- hdmi_ignore_hotplug
+- display_hdmi_rotate
+- hdmi_drive
+- hdmi_boost
+- cec_osd_name
+- hdmi_ignore_cec_init
+- hdmi_ignore_edid_audio
+- hdmi_edid_file
 
 ## DPI panel support
 
 Right now people can use config.txt to smash the DPI register to configure arbitrary panels.  We have one DPI panel upstream, maybe we should find the other commonly-used panels (probably just the other Adafruit one I'd seen) and add upstream panel-simple drivers for them and downstream overlays to apply them.  Or, we could take the panel-dpi binding/driver from omapdrm and port it over to panel-simple so that people can define arbitrary panels in DT (this will not be accepted upstream, though).
+
+## fb performance in the console
+
+Is this actually important?  I'm unsure.  We should see if things like "ls" in the console are too much slower with vc4 than with bcm2708_fb (which uses the dma engine for fb copies).  We could maybe move the dma code over to vc4.
 
 ## X11 with glamor uses so much more CMA
 
