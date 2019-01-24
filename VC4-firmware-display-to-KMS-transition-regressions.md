@@ -24,6 +24,8 @@ otherwise-upstream distros.
 
 According to the [docs](https://www.raspberrypi.org/documentation/configuration/config-txt/video.md), bcm2708_fb allocates at 16bpp by default.  vc4 is allocating at 32bpp, wasting an extra 4MB (which stays allocated when X11 is running!).  We should match behavior in vc4 if we can.
 
+This would also save 4MB of CMA under X11 (since fbcon's framebuffer stays allocated, and assuming 1920x1080), which is kind of a big deal.
+
 ## config.txt equivalents
 
 There are config.txt options that are really important to people, and we should make sure that they have equivalents in vc4.  Optionally, once we do, the fw should pick up these options and pass them to vc4.  Some that are on my mind:
