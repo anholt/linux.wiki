@@ -43,7 +43,7 @@ Right now people can use config.txt to smash the DPI register to configure arbit
 
 ## fb performance in the console
 
-Is this actually important?  I'm unsure.  We should see if things like "ls" in the console are too much slower with vc4 than with bcm2708_fb (which uses the dma engine for fb copies).  We could maybe move the dma code over to vc4.
+fbcon performance in upstream is on-par with the downstream fb driver and feels just as responsive. While the latter has a custom ioctl for performing framebuffer copies with the DMA engine, it's not used by the kernel internally.
 
 ## X11 with glamor uses so much more CMA
 
@@ -85,6 +85,12 @@ I've always freed the buffer because:
 2) X11 glamor rendering requires basically arbitrary allocations.
 
 However, there's a big difference between "my app fails to render and dmesg gets spam but my system otherwise keeps working" and "X11 stops rendering anything".  If X11 isn't allocating heaps of memory, and we hung on to the bin BO in the kernel, probably X11 would keep working.  This would be a matter of just allocating it at boot and not freeing it in vc4_v3d.c's runtime PM.
+
+An ongoing patch series addresses this issue by allocating the binner BO at firstopen/lastclose. This ensures two things:
+1. the buffer is never allocated before an userspace client opens the DRM device, avoiding the allocation for fbcon usage (which doesn't need it);
+2. the buffer is kept alive while userspace needs it, as to avoid falling short of CMA memory for allocating the buffer, which results in a hard crash.
+
+With these changes and recent patches contributed to glamor, there is no longer any crash when running out of CMA memory for GL and glamor falls back to software rendering without interruption. However, some font rendering issues were observed when this transition takes place.
 
 ### Has CMA just been broken and the problem isn't actually that bad once it's fixed?
 
