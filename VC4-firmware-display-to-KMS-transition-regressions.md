@@ -6,6 +6,8 @@ We've long had [reports](https://github.com/anholt/linux/issues/102) of [timeout
 particular monitors.  I think Paul Kocialkowski's debugging of underflows for
 chamelium testing will be relevant to this.
 
+One issue that happens at mode configuration is that the HVS will keep using its previous display list (instead of the new one that is configured for the new mode) for the next frame, while the CRTC and HDMI encoder are reconfigured immediately, creating an inconsistency in the pipeline's configuration causing FIFO under/overruns.
+
 ## Automatic 7" touchscreen DSI support.
 
 Trying to upstream automatic DSI support ("probe the driver with DSI
