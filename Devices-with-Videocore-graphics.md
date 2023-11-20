@@ -5,6 +5,8 @@ This is a list of devices with hardware we could support with the VC4 driver and
 | Raspberry Pi 0/1     | BCM2835/BCM2708       | Y       | 2.1     | Closed firmware controls many peripherals |
 | Raspberry Pi 2       | BCM2836/BCM2709       | Y       | 2.1     | Closed firmware controls many peripherals |
 | Raspberry Pi 3       | BCM2837/BCM2710       | Y       | 2.1     | Closed firmware controls many peripherals |
+| Raspberry Pi 4       | BCM2711               | Y       | 4.2     |  |
+| Raspberry Pi 5       | BCM2712               | Y       | 7.1     |  |
 | Amazon Fire TV Stick | BCM28145              | N       | ?       | No root |
 | Roku 2 XS            | BCM2835               | N       | 2.1     |  |
 | Roku 3               | BCM11130 (Capri/Kona) | N       | 2.3     | No persistent root |
